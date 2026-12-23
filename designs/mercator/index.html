@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercator Banner-Entwürfe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Playfair+Display:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0b7a3e; --green-dark:#07552b; --red:#d0202a; --cream:#faf7f1;
+    --ink:#1b1d21; --gold:#d6a64f; --muted:#5d6168;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#e9e7e2;font-family:Inter,system-ui,sans-serif;color:var(--ink);padding:32px 16px}
+  h1.page{font-size:20px;font-weight:600;max-width:1600px;margin:0 auto 8px}
+  p.page{color:var(--muted);max-width:1600px;margin:0 auto 24px;font-size:14px}
+  .wrap{max-width:1600px;margin:0 auto 40px}
+  .label{font-weight:600;font-size:15px;margin-bottom:10px}
+  .scaler{width:100%;aspect-ratio:2/1;position:relative;overflow:hidden;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.15)}
+  .banner{width:1600px;height:800px;position:absolute;top:0;left:0;transform-origin:0 0;overflow:hidden}
+  .ph{opacity:.75;font-style:italic}
+
+  /* ---------- Design 1: Klassisch hell ---------- */
+  .d1{background:var(--cream);--stroke-white:#e4e1da}
+  .d1 .logo{position:absolute;left:70px;top:60px;width:760px}
+  .d1 .tag{position:absolute;left:96px;top:410px;font-size:30px;font-weight:600;color:var(--ink)}
+  .d1 ul{position:absolute;left:96px;top:480px;list-style:none;display:grid;grid-template-columns:repeat(2,380px);gap:18px 30px}
+  .d1 li{font-size:28px;font-weight:500;display:flex;align-items:center;gap:14px}
+  .d1 .chk{width:38px;height:38px;border-radius:8px;background:var(--green);display:grid;place-items:center;flex:none}
+  .d1 .wave{position:absolute;right:-40px;top:-40px;width:900px;height:900px}
+  .d1 .bar{position:absolute;left:0;right:0;bottom:0;height:96px;background:var(--green-dark);color:#fff;display:flex;align-items:center;gap:56px;padding:0 96px;font-size:25px}
+  .d1 .bar span{display:flex;align-items:center;gap:12px}
+
+  /* ---------- Design 2: Dunkel premium ---------- */
+  .d2{background:radial-gradient(ellipse at 50% 30%,#2a2d33 0%,#141518 60%,#0c0d0f 100%);color:#fff}
+  .d2 .logo{position:absolute;left:50%;top:50px;width:720px;transform:translateX(-50%)}
+  .d2 .line{position:absolute;left:50%;transform:translateX(-50%);height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .d2 .tag{position:absolute;left:0;right:0;top:450px;text-align:center;font-size:30px;letter-spacing:.04em;color:#e9e3d6}
+  .d2 ul{position:absolute;left:0;right:0;top:560px;display:flex;justify-content:center;gap:54px;list-style:none}
+  .d2 li{display:flex;align-items:center;gap:12px;font-size:27px;font-weight:500}
+  .d2 .chk{width:36px;height:36px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center}
+  .d2 .foot{position:absolute;left:0;right:0;bottom:56px;display:flex;justify-content:center;gap:40px;font-size:24px;color:#d8d2c4}
+  .d2 .foot i{width:1px;background:var(--gold);font-style:normal}
+  .d2 .stripe{position:absolute;left:0;right:0;bottom:0;height:12px;background:linear-gradient(90deg,var(--green) 0 33.3%,#f4f4f4 33.3% 66.6%,var(--red) 66.6%)}
+
+  /* ---------- Design 3: Modern geteilt ---------- */
+  .d3{background:#fff;--stroke-green:#4cc07a}
+  .d3 .panel{position:absolute;left:0;top:0;bottom:0;width:760px;background:linear-gradient(160deg,var(--green) 0%,var(--green-dark) 100%);clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
+  .d3 .sliver{position:absolute;left:0;top:0;bottom:0;width:790px;background:var(--red);clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
+  .d3 .logo{position:absolute;left:50px;top:220px;width:560px}
+  .d3 .right{position:absolute;left:780px;right:90px;top:110px}
+  .d3 .kicker{font-size:22px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+  .d3 h2{font-size:58px;line-height:1.12;margin:14px 0 40px;font-weight:700;letter-spacing:-.01em}
+  .d3 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .d3 .tile{border:2px solid #e6e3dc;border-radius:12px;padding:22px 24px;font-size:26px;font-weight:600;display:flex;align-items:center;gap:16px}
+  .d3 .dot{width:16px;height:16px;border-radius:50%;flex:none}
+  .d3 .contact{position:absolute;left:780px;right:90px;bottom:70px;display:flex;flex-wrap:wrap;gap:14px 40px;font-size:23px;color:var(--muted);border-top:2px solid #eee;padding-top:26px}
+</style>
+</head>
+<body>
+
+<!-- Logo, einmal definiert, in allen Entwürfen verwendet -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="brush" x="-10%" y="-30%" width="120%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.18" numOctaves="3" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="9"/>
+    </filter>
+    <mask id="moon"><rect width="600" height="300" fill="#fff"/><circle cx="512" cy="56" r="17" fill="#000"/></mask>
+    <g id="strokes" filter="url(#brush)" stroke-linecap="round" fill="none">
+      <path d="M60 128 C140 82 220 56 310 46" stroke="var(--stroke-green,#0b7a3e)" stroke-width="40"/>
+      <path d="M170 92 C260 58 340 44 420 42" stroke="var(--stroke-white,#f6f6f6)" stroke-width="34"/>
+      <path d="M310 64 C390 38 470 32 556 38" stroke="#d0202a" stroke-width="38"/>
+    </g>
+    <g id="crescent">
+      <circle cx="504" cy="54" r="21" fill="#fff" mask="url(#moon)"/>
+      <polygon fill="#fff" transform="translate(536 54) rotate(-18) scale(9)"
+        points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309"/>
+    </g>
+  </defs>
+</svg>
+
+<template id="logo-tpl">
+  <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+    <use href="#strokes"/><use href="#crescent"/>
+    <text x="300" y="178" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="900" font-size="94" letter-spacing="2" class="wm">MERCATOR</text>
+    <text x="300" y="234" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="800" font-size="46" letter-spacing="2" class="wm2" transform="translate(41 0) skewX(-10)" style="font-variant-ligatures:none">ITALIANO GmbH</text>
+    <rect x="110" y="254" width="127" height="7" fill="#0b7a3e"/><rect x="237" y="254" width="126" height="7" fill="#e8e8e8"/><rect x="363" y="254" width="127" height="7" fill="#d0202a"/>
+  </svg>
+</template>
+
+<h1 class="page">Mercator Italiano GmbH: 3 Banner-Entwürfe</h1>
+<p class="page">Format 1600 × 800 px (2:1). Telefon und Adresse sind Platzhalter, weil sie auf der Vorlage abgeschnitten sind.</p>
+
+<!-- Design 1 -->
+<div class="wrap"><div class="label">Entwurf 1: Klassisch hell</div>
+<div class="scaler"><div class="banner d1" id="d1">
+  <svg class="wave" viewBox="0 0 900 900" aria-hidden="true">
+    <path d="M900 0 L900 900 L640 900 C560 620 430 380 120 0 Z" fill="#0b7a3e" opacity=".95"/>
+    <path d="M900 0 L900 900 L760 900 C690 640 600 400 360 0 Z" fill="#fff"/>
+    <path d="M900 0 L900 900 L860 900 C810 660 760 420 600 0 Z" fill="#d0202a"/>
+  </svg>
+  <div class="logo" data-logo data-ink="#1b1d21"></div>
+  <div class="tag">Lebensmittel · Verpackungen · Groß- und Einzelhandel</div>
+  <ul>
+    <li><span class="chk"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Italienische Produkte</li>
+    <li><span class="chk"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Türkische Produkte</li>
+    <li><span class="chk"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lebensmittel</li>
+    <li><span class="chk"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Verpackungen</li>
+  </ul>
+  <div class="bar">
+    <span>www.mercato-italiano.eu</span>
+    <span>a.guelmez@mercato-italiano.eu</span>
+    <span class="ph">Tel. [Telefonnummer]</span>
+  </div>
+</div></div></div>
+
+<!-- Design 2 -->
+<div class="wrap"><div class="label">Entwurf 2: Dunkel mit Gold</div>
+<div class="scaler"><div class="banner d2" id="d2">
+  <div class="logo" data-logo data-ink="#ffffff"></div>
+  <div class="line" style="top:425px;width:900px"></div>
+  <div class="tag">Lebensmittel · Verpackungen · Groß- und Einzelhandel</div>
+  <ul>
+    <li><span class="chk"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke="#d6a64f" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Italienische Produkte</li>
+    <li><span class="chk"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke="#d6a64f" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Türkische Produkte</li>
+    <li><span class="chk"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke="#d6a64f" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lebensmittel</li>
+    <li><span class="chk"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke="#d6a64f" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Verpackungen</li>
+  </ul>
+  <div class="line" style="top:660px;width:1100px;opacity:.6"></div>
+  <div class="foot">
+    <span>www.mercato-italiano.eu</span><i></i>
+    <span>a.guelmez@mercato-italiano.eu</span><i></i>
+    <span class="ph">Tel. [Telefonnummer]</span><i></i>
+    <span class="ph">[Adresse]</span>
+  </div>
+  <div class="stripe"></div>
+</div></div></div>
+
+<!-- Design 3 -->
+<div class="wrap"><div class="label">Entwurf 3: Modern geteilt</div>
+<div class="scaler"><div class="banner d3" id="d3">
+  <div class="sliver"></div><div class="panel"></div>
+  <div class="logo" data-logo data-ink="#ffffff"></div>
+  <div class="right">
+    <div class="kicker">Groß- und Einzelhandel</div>
+    <h2>Lebensmittel und Verpackungen aus einer Hand</h2>
+    <div class="tiles">
+      <div class="tile"><span class="dot" style="background:#0b7a3e"></span>Italienische Produkte</div>
+      <div class="tile"><span class="dot" style="background:#d0202a"></span>Türkische Produkte</div>
+      <div class="tile"><span class="dot" style="background:#0b7a3e"></span>Lebensmittel</div>
+      <div class="tile"><span class="dot" style="background:#d0202a"></span>Verpackungen</div>
+    </div>
+  </div>
+  <div class="contact">
+    <span>www.mercato-italiano.eu</span>
+    <span>a.guelmez@mercato-italiano.eu</span>
+    <span class="ph">Tel. [Telefonnummer]</span>
+    <span class="ph">[Adresse]</span>
+  </div>
+</div></div></div>
+
+<script>
+  const tpl = document.getElementById('logo-tpl');
+  document.querySelectorAll('[data-logo]').forEach(el => {
+    const node = tpl.content.cloneNode(true);
+    node.querySelectorAll('.wm,.wm2').forEach(t => t.setAttribute('fill', el.dataset.ink));
+    el.appendChild(node);
+    el.querySelector('svg').style.width = '100%';
+  });
+  function fit(){ document.querySelectorAll('.scaler').forEach(s => {
+    s.querySelector('.banner').style.transform = `scale(${s.clientWidth/1600})`;
+  });}
+  addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>
