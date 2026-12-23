@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercator Weihnachtskarten</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@700;900&family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#0b7a3e;--green-dark:#063a21;--red:#c8202a;--gold:#d9ad5b;--gold-light:#f0d394;--cream:#fbf7ef;--ink:#1d1f23}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#e7e4de;font-family:Inter,system-ui,sans-serif;color:var(--ink);padding:32px 16px}
+  h1.page{font-size:20px;font-weight:600;max-width:1500px;margin:0 auto 6px}
+  p.page{color:#5d6168;max-width:1500px;margin:0 auto 24px;font-size:14px}
+  .wrap{max-width:1500px;margin:0 auto 40px}
+  .label{font-weight:600;font-size:15px;margin-bottom:10px}
+  .scaler{width:100%;aspect-ratio:1500/1060;position:relative;overflow:hidden;border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+  .card{width:1500px;height:1060px;position:absolute;top:0;left:0;transform-origin:0 0;overflow:hidden}
+  .snow{position:absolute;inset:0;pointer-events:none}
+  .script{font-family:"Great Vibes",cursive;font-weight:400;line-height:1}
+  .body{font-size:31px;line-height:1.5;text-align:center}
+  .sign{font-family:"Playfair Display",serif;font-style:italic;font-weight:500;font-size:32px;text-align:center}
+
+  /* ---------- Karte 1: Tannengrün und Gold ---------- */
+  .k1{background:radial-gradient(ellipse at 50% 35%,#13703f 0%,#0a4d2b 55%,#05301b 100%);color:#f6efe0}
+  .k1 .frame{position:absolute;inset:30px;border:2px solid var(--gold);border-radius:6px}
+  .k1 .frame::after{content:"";position:absolute;inset:10px;border:1px solid rgba(217,173,91,.55);border-radius:4px}
+  .k1 .logo{position:absolute;left:50%;top:70px;width:430px;transform:translateX(-50%)}
+  .k1 h2{position:absolute;left:0;right:0;top:300px;text-align:center;font-size:160px;color:var(--gold-light);text-shadow:0 2px 0 rgba(0,0,0,.25)}
+  .k1 .body{position:absolute;left:220px;right:220px;top:500px}
+  .k1 .sign{position:absolute;left:0;right:0;top:790px;color:var(--gold-light)}
+  .k1 .multi{position:absolute;left:0;right:0;bottom:78px;text-align:center;font-size:22px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  .k1 .branch{position:absolute;width:300px}
+
+  /* ---------- Karte 2: Creme mit Kugeln ---------- */
+  .k2{background:var(--cream)}
+  .k2 .baubles{position:absolute;left:0;right:0;top:0;height:330px}
+  .k2 h2{position:absolute;left:0;right:0;top:300px;text-align:center;font-size:170px;color:var(--red)}
+  .k2 .sub{position:absolute;left:0;right:0;top:470px;text-align:center;font-family:"Playfair Display",serif;font-weight:600;font-size:38px;color:var(--green)}
+  .k2 .body{position:absolute;left:230px;right:230px;top:560px;color:#33363c}
+  .k2 .sign{position:absolute;left:0;right:0;top:790px;color:var(--ink)}
+  .k2 .logo{position:absolute;left:50%;bottom:60px;width:270px;transform:translateX(-50%)}
+  .k2 .stripe{position:absolute;left:0;right:0;bottom:0;height:16px;background:linear-gradient(90deg,var(--green) 0 33.3%,#fff 33.3% 66.6%,var(--red) 66.6%)}
+
+  /* ---------- Karte 3: Nacht mit Lichterkette und Original-Logo ---------- */
+  .k3{background:radial-gradient(ellipse at 50% 40%,#2a2c33 0%,#15161a 60%,#0b0c0e 100%);color:#fff}
+  .k3 .lights{position:absolute;left:0;top:0;width:1500px;height:200px}
+  .k3 .orig{position:absolute;left:50%;top:130px;width:620px;transform:translateX(-50%);
+    -webkit-mask-image:radial-gradient(ellipse 52% 56% at 50% 50%,#000 72%,transparent 100%);
+            mask-image:radial-gradient(ellipse 52% 56% at 50% 50%,#000 72%,transparent 100%)}
+  .k3 h2{position:absolute;left:0;right:0;top:420px;text-align:center;font-size:150px;color:#fff;text-shadow:0 0 30px rgba(240,211,148,.35)}
+  .k3 .body{position:absolute;left:230px;right:230px;top:600px;color:#e4e0d8}
+  .k3 .multi{position:absolute;left:0;right:0;top:820px;text-align:center;font-size:24px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .k3 .hill{position:absolute;left:0;bottom:0;width:1500px;height:140px}
+  .k3 .sign{position:absolute;left:0;right:0;bottom:44px;color:#1d1f23;font-size:30px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="brush" x="-10%" y="-30%" width="120%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.18" numOctaves="3" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="9"/>
+    </filter>
+    <mask id="moon"><rect width="600" height="300" fill="#fff"/><circle cx="512" cy="56" r="17" fill="#000"/></mask>
+    <g id="strokes" filter="url(#brush)" stroke-linecap="round" fill="none">
+      <path d="M60 128 C140 82 220 56 310 46" stroke="var(--stroke-green,#0b7a3e)" stroke-width="40"/>
+      <path d="M170 92 C260 58 340 44 420 42" stroke="var(--stroke-white,#f6f6f6)" stroke-width="34"/>
+      <path d="M310 64 C390 38 470 32 556 38" stroke="#d0202a" stroke-width="38"/>
+    </g>
+    <g id="crescent">
+      <circle cx="504" cy="54" r="21" fill="#fff" mask="url(#moon)"/>
+      <polygon fill="#fff" transform="translate(536 54) rotate(-18) scale(9)"
+        points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309"/>
+    </g>
+    <symbol id="flake" viewBox="-10 -10 20 20">
+      <g stroke="#fff" stroke-width="1.3" stroke-linecap="round" fill="none">
+        <path d="M0-9V9M-7.8-4.5 7.8 4.5M-7.8 4.5 7.8-4.5"/>
+        <path d="M-2-7 0-5 2-7M-2 7 0 5 2 7M-7.1-1.5-4.3-2.5-5.1-5.3M7.1 1.5 4.3 2.5 5.1 5.3M-7.1 1.5-4.3 2.5-5.1 5.3M7.1-1.5 4.3-2.5 5.1-5.3"/>
+      </g>
+    </symbol>
+    <symbol id="fir" viewBox="0 0 300 120">
+      <path d="M10 60 C90 55 190 58 295 62" stroke="#5a3b1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g stroke="#1f9a52" stroke-width="4" stroke-linecap="round">
+        <path d="M40 59l-18-26M40 59l-18 26M70 58l-20-30M70 58l-20 30M100 58l-22-32M100 58l-22 32M130 58l-22-34M130 58l-22 34M160 58l-22-34M160 58l-22 34M190 59l-22-32M190 59l-22 32M220 60l-20-30M220 60l-20 30M250 61l-18-26M250 61l-18 26M278 62l-14-20M278 62l-14 20"/>
+      </g>
+      <g stroke="#2fbf6a" stroke-width="3" stroke-linecap="round" opacity=".8">
+        <path d="M55 58l-14-20M55 58l-14 20M115 58l-16-24M115 58l-16 24M175 58l-16-24M175 58l-16 24M235 60l-14-20M235 60l-14 20"/>
+      </g>
+      <circle cx="150" cy="78" r="11" fill="#c8202a"/><circle cx="168" cy="72" r="9" fill="#c8202a"/><circle cx="146" cy="74" r="3" fill="#fff" opacity=".6"/>
+    </symbol>
+  </defs>
+</svg>
+
+<template id="logo-tpl">
+  <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+    <use href="#strokes"/><use href="#crescent"/>
+    <text x="300" y="178" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="900" font-size="94" letter-spacing="2" class="wm">MERCATOR</text>
+    <text x="300" y="234" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="800" font-size="46" letter-spacing="2" class="wm" transform="translate(41 0) skewX(-10)" style="font-variant-ligatures:none">ITALIANO GmbH</text>
+    <rect x="110" y="254" width="127" height="7" fill="#0b7a3e"/><rect x="237" y="254" width="126" height="7" fill="#e8e8e8"/><rect x="363" y="254" width="127" height="7" fill="#d0202a"/>
+  </svg>
+</template>
+
+<h1 class="page">Mercator Italiano GmbH: 3 Weihnachtskarten</h1>
+<p class="page">Format A6 quer (148 × 105 mm). Die PNG-Dateien sind in doppelter Auflösung gerendert und eignen sich für den Druck.</p>
+
+<!-- Karte 1 -->
+<div class="wrap"><div class="label">Karte 1: Tannengrün und Gold</div>
+<div class="scaler"><div class="card k1" id="k1">
+  <svg class="snow" data-snow="60" data-op="0.22"></svg>
+  <svg class="branch" style="left:-20px;top:40px;transform:rotate(-14deg)" viewBox="0 0 300 120"><use href="#fir"/></svg>
+  <svg class="branch" style="right:-20px;top:40px;transform:scaleX(-1) rotate(-14deg)" viewBox="0 0 300 120"><use href="#fir"/></svg>
+  <div class="frame"></div>
+  <div class="logo" data-logo data-ink="#ffffff" style="--stroke-green:#3fbf73"></div>
+  <h2 class="script">Frohe Weihnachten</h2>
+  <p class="body">Liebe Kundinnen und Kunden, liebe Geschäftspartner,<br>danke für Ihr Vertrauen und die gute Zusammenarbeit in diesem Jahr. Wir wünschen Ihnen und Ihren Familien schöne Feiertage, viel Zeit zum Genießen und einen guten Start ins neue Jahr.</p>
+  <p class="sign">Ihr Team der Mercator Italiano GmbH</p>
+  <p class="multi">Buon Natale · Mutlu Yıllar · Frohes neues Jahr</p>
+</div></div></div>
+
+<!-- Karte 2 -->
+<div class="wrap"><div class="label">Karte 2: Weihnachtskugeln</div>
+<div class="scaler"><div class="card k2" id="k2">
+  <svg class="snow" data-snow="45" data-op="1" data-color="#e4ddcf"></svg>
+  <svg class="baubles" viewBox="0 0 1500 330" id="baubles"></svg>
+  <h2 class="script">Buon Natale!</h2>
+  <p class="sub">Frohe Weihnachten und ein gutes neues Jahr</p>
+  <p class="body">Ob Mozzarella, Olivenöl oder Verpackungen: Auch dieses Jahr durften wir Sie mit vielem beliefern. Dafür sagen wir herzlich Danke! Wir wünschen Ihnen fröhliche Feiertage mit gutem Essen auf dem Tisch und lieben Menschen drumherum.</p>
+  <p class="sign">Ihr Team der Mercator Italiano GmbH</p>
+  <div class="logo" data-logo data-ink="#1d1f23" style="--stroke-white:#e4e1da"></div>
+  <div class="stripe"></div>
+</div></div></div>
+
+<!-- Karte 3 -->
+<div class="wrap"><div class="label">Karte 3: Lichterkette mit Original-Logo</div>
+<div class="scaler"><div class="card k3" id="k3">
+  <svg class="snow" data-snow="60" data-op="0.32"></svg>
+  <svg class="lights" viewBox="0 0 1500 200" id="lights"></svg>
+  <img class="orig" src="logo-original.png" alt="Mercator Italiano GmbH">
+  <h2 class="script">Frohes Fest!</h2>
+  <p class="body">Ein volles Jahr liegt hinter uns, mit vielen Lieferungen, guten Gesprächen und treuen Kunden. Danke, dass Sie dabei waren! Wir freuen uns auf 2027 und wünschen Ihnen frohe Weihnachten.</p>
+  <p class="multi">Frohe Weihnachten · Buon Natale · Mutlu Yıllar</p>
+  <svg class="hill" viewBox="0 0 1500 140" preserveAspectRatio="none"><path d="M0 60 C300 10 600 30 800 50 C1050 75 1300 20 1500 40 L1500 140 L0 140Z" fill="#f4f2ee"/></svg>
+  <p class="sign">Ihr Team der Mercator Italiano GmbH</p>
+</div></div></div>
+
+<script>
+  // feste Zufallszahlen, damit die Karten bei jedem Öffnen gleich aussehen
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+
+  // Logo einsetzen
+  const tpl = document.getElementById('logo-tpl');
+  document.querySelectorAll('[data-logo]').forEach(el => {
+    const node = tpl.content.cloneNode(true);
+    node.querySelectorAll('.wm').forEach(t => t.setAttribute('fill', el.dataset.ink));
+    el.appendChild(node); el.querySelector('svg').style.width = '100%';
+  });
+
+  // Schnee
+  document.querySelectorAll('[data-snow]').forEach(svg => {
+    svg.setAttribute('viewBox', '0 0 1500 1060');
+    const n = +svg.dataset.snow, op = svg.dataset.op, col = svg.dataset.color;
+    for (let i = 0; i < n; i++) {
+      const x = rnd() * 1500, y = rnd() * 1060, s = 8 + rnd() * 22;
+      if (rnd() < 0.45) {
+        const u = mk('use', {href: '#flake', x: x - s/2, y: y - s/2, width: s, height: s, opacity: op * (0.5 + rnd() * 0.5)}, svg);
+        if (col) u.style.filter = 'invert(.12)';
+      } else {
+        mk('circle', {cx: x, cy: y, r: 2 + rnd() * 4, fill: col || '#fff', opacity: op * (0.4 + rnd() * 0.6)}, svg);
+      }
+    }
+  });
+
+  // Weihnachtskugeln an Fäden
+  (() => {
+    const svg = document.getElementById('baubles');
+    const cols = [['#0b7a3e','#2fbf6a'],['#c8202a','#ef5a5f'],['#d9ad5b','#f6dc9e'],['#ffffff','#ffffff']];
+    const xs = [120, 260, 390, 1110, 1240, 1380], lens = [150, 90, 200, 190, 110, 160], rs = [42, 34, 50, 48, 36, 44];
+    xs.forEach((x, i) => {
+      const [c, h] = cols[i % 4], y = lens[i], r = rs[i];
+      mk('line', {x1: x, y1: 0, x2: x, y2: y - r, stroke: '#b9a27a', 'stroke-width': 2}, svg);
+      mk('rect', {x: x - 10, y: y - r - 12, width: 20, height: 14, rx: 3, fill: '#c9a253'}, svg);
+      const g = mk('g', {}, svg);
+      mk('circle', {cx: x, cy: y, r, fill: c, stroke: c === '#ffffff' ? '#d8d2c6' : 'none', 'stroke-width': 2}, g);
+      mk('path', {d: `M${x - r} ${y} Q${x} ${y + r * .35} ${x + r} ${y}`, stroke: c === '#ffffff' ? '#c8202a' : '#fff', 'stroke-width': 3, fill: 'none', opacity: .7}, g);
+      mk('ellipse', {cx: x - r * .35, cy: y - r * .4, rx: r * .22, ry: r * .14, fill: h, opacity: c === '#ffffff' ? 0 : .9, transform: `rotate(-30 ${x - r * .35} ${y - r * .4})`}, g);
+    });
+    // kleine Sterne dazwischen
+    [[560, 70], [940, 90], [700, 40], [820, 60]].forEach(([x, y], i) => {
+      mk('polygon', {fill: i % 2 ? '#c8202a' : '#d9ad5b', transform: `translate(${x} ${y}) scale(${i % 2 ? 12 : 16})`,
+        points: '0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309'}, svg);
+    });
+  })();
+
+  // Lichterkette
+  (() => {
+    const svg = document.getElementById('lights');
+    const defs = mk('defs', {}, svg);
+    const f = mk('filter', {id: 'glow', x: '-100%', y: '-100%', width: '300%', height: '300%'}, defs);
+    mk('feGaussianBlur', {stdDeviation: 7}, f);
+    const P = t => { // Punkt auf zwei Bögen
+      const seg = t < .5 ? 0 : 1, u = (t % .5) * 2, x0 = seg * 750, x1 = x0 + 750;
+      return [x0 + (x1 - x0) * u, 20 + 90 * Math.sin(Math.PI * u)];
+    };
+    let d = 'M0 20'; for (let t = 0; t <= 1.0001; t += .01) { const [x, y] = P(Math.min(t, .9999)); d += ` L${x} ${y}`; }
+    mk('path', {d, stroke: '#3a3d44', 'stroke-width': 3, fill: 'none'}, svg);
+    const cols = ['#2fdc74', '#ffffff', '#ff3b45', '#ffd27a'];
+    for (let i = 1; i < 26; i++) {
+      const [x, y] = P(i / 26), c = cols[i % 4], rot = (i % 2 ? 12 : -12);
+      mk('ellipse', {cx: x, cy: y + 16, rx: 16, ry: 22, fill: c, opacity: .55, filter: 'url(#glow)'}, svg);
+      mk('rect', {x: x - 5, y: y - 2, width: 10, height: 9, rx: 2, fill: '#55585f', transform: `rotate(${rot} ${x} ${y})`}, svg);
+      mk('ellipse', {cx: x, cy: y + 17, rx: 8, ry: 12, fill: c, transform: `rotate(${rot} ${x} ${y})`}, svg);
+    }
+  })();
+
+  function fit(){ document.querySelectorAll('.scaler').forEach(s => s.querySelector('.card').style.transform = `scale(${s.clientWidth/1500})`); }
+  addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>
